@@ -17,7 +17,11 @@ npm run dev      # http://localhost:4321
 npm run build    # outputs to dist/
 ```
 
-## First-time GitHub setup
-1. Create a repo named `kirubel-Biruk-Shiferaw.github.io` and push this folder to `main`.
+## GitHub setup
+1. Push this folder to `main` of https://github.com/kirubel-Biruk-Shiferaw/website
 2. In the repo, go to Settings → Pages and set Source to **GitHub Actions**.
-3. The site is then live at https://kirubel-biruk-shiferaw.github.io/
+3. The site is then live at https://kirubel-biruk-shiferaw.github.io/website/
+
+## Custom domain (optional)
+Buy a domain, then in `astro.config.mjs` set `site` to it and remove `base`, add a `public/CNAME` file
+containing the domain, point DNS at GitHub Pages, and enter the domain under Settings → Pages.

@@ -1,4 +1,5 @@
 ---
+import { url } from '../utils';
 import Base from '../layouts/Base.astro';
 import { person, skills, languages, service } from '../data/profile';
 ---
@@ -12,7 +13,7 @@ import { person, skills, languages, service } from '../data/profile';
   <div class="about">
     <div>
       {person.summary.map((p) => <p>{p}</p>)}
-      <p><a class="btn btn-ghost" href={person.cv} download>Download full CV (PDF)</a></p>
+      <p><a class="btn btn-ghost" href={url(person.cv)} download>Download full CV (PDF)</a></p>
     </div>
     <aside class="card">
       <h3>Research interests</h3>

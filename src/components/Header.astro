@@ -1,4 +1,5 @@
 ---
+import { url } from '../utils';
 import { person } from '../data/profile';
 
 const nav = [
@@ -14,7 +15,7 @@ const path = Astro.url.pathname;
 
 <header class="site-header">
   <div class="container bar">
-    <a href="/" class="brand">{person.shortName}</a>
+    <a href={url('/')} class="brand">{person.shortName}</a>
     <div class="right">
       <button class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
@@ -26,7 +27,7 @@ const path = Astro.url.pathname;
           {
             nav.map((item) => (
               <li>
-                <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                <a href={url(item.href)} aria-current={path.startsWith(url(item.href)) ? 'page' : undefined}>
                   {item.label}
                 </a>
               </li>

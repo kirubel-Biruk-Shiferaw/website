@@ -1,4 +1,5 @@
 ---
+import { url } from '../utils';
 import Base from '../layouts/Base.astro';
 import { person, links, highlights, experience, publications, awards } from '../data/profile';
 const current = experience[0];
@@ -14,13 +15,13 @@ const current = experience[0];
         {current.role} at {current.org} · {person.location}
       </p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/research/">View research</a>
-        <a class="btn btn-ghost" href={person.cv} download>Download CV</a>
-        <a class="btn btn-ghost" href="/contact/">Get in touch</a>
+        <a class="btn btn-primary" href={url('/research/')}>View research</a>
+        <a class="btn btn-ghost" href={url(person.cv)} download>Download CV</a>
+        <a class="btn btn-ghost" href={url('/contact/')}>Get in touch</a>
       </div>
     </div>
     <div class="hero-photo">
-      <img src={person.photo} alt={`Portrait of ${person.name}`} width="640" height="640" />
+      <img src={url(person.photo)} alt={`Portrait of ${person.name}`} width="640" height="640" />
     </div>
   </section>
 
@@ -40,26 +41,26 @@ const current = experience[0];
   <section>
     <h2>What I work on</h2>
     <div class="grid grid-2">
-      <a class="card link-card" href="/research/">
+      <a class="card link-card" href={url('/research/')}>
         <h3>FAIR and reproducible AI</h3>
         <p class="muted">
           Methods such as CALIFRAME that calibrate AI reporting guidelines with the FAIR principles, so AI research in
           medicine can be checked and reused.
         </p>
       </a>
-      <a class="card link-card" href="/projects/">
+      <a class="card link-card" href={url('/projects/')}>
         <h3>NLP and LLMs for medical data</h3>
         <p class="muted">
           Text extraction pipelines and a retrieval-augmented chatbot that help researchers work with clinical data.
         </p>
       </a>
-      <a class="card link-card" href="/research/">
+      <a class="card link-card" href={url('/research/')}>
         <h3>Machine learning for public health</h3>
         <p class="muted">
           Prediction models for child and cardiovascular health, built on survey and clinical data.
         </p>
       </a>
-      <a class="card link-card" href="/research/">
+      <a class="card link-card" href={url('/research/')}>
         <h3>Digital health in low-resource settings</h3>
         <p class="muted">
           Studies of EMR, telemedicine and e-health adoption among providers and patients in Ethiopia.
@@ -74,7 +75,7 @@ const current = experience[0];
       <ul class="list-plain">
         {publications.slice(0, 3).map((p) => <li>{p.title}</li>)}
       </ul>
-      <p><a href="/research/">All publications →</a></p>
+      <p><a href={url('/research/')}>All publications →</a></p>
     </div>
     <div>
       <h2>Recent recognition</h2>
@@ -91,7 +92,7 @@ const current = experience[0];
           ))
         }
       </ul>
-      <p><a href="/awards/">Awards and talks →</a></p>
+      <p><a href={url('/awards/')}>Awards and talks →</a></p>
     </div>
   </section>
 
