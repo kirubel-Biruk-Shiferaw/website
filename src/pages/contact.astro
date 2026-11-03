@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, links } from '../data/profile';
+
+const channels = [
+  { label: 'Email', value: person.email, href: `mailto:${person.email}` },
+  { label: 'Work email', value: person.workEmail, href: `mailto:${person.workEmail}` },
+  { label: 'LinkedIn', value: 'kirubel-shiferaw', href: links.linkedin },
+  { label: 'Google Scholar', value: 'Kirubel Biruk Shiferaw', href: links.scholar },
+  { label: 'GitHub', value: 'kirubel-Biruk-Shiferaw', href: links.github },
+];
+---
+
+<Base title="Contact" description={`Contact ${person.name} for collaborations, roles or speaking invitations.`}>
+  <header class="page-header">
+    <p class="eyebrow">Contact</p>
+    <h1>Get in touch</h1>
+    <p class="lead">
+      I welcome conversations about research collaborations, data science and health AI roles, reviewing, and speaking
+      invitations. Email is the fastest way to reach me.
+    </p>
+  </header>
+
+  <div class="grid grid-2">
+    {
+      channels.map((c) => (
+        <a class="card channel" href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+          <span class="muted small">{c.label}</span>
+          <strong>{c.value}</strong>
+        </a>
+      ))
+    }
+  </div>
+
+  <p class="muted loc">Based in {person.location}.</p>
+</Base>
+
+<style>
+  .channel {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .channel:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .loc {
+    margin-top: 32px;
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { experience, education, training } from '../data/profile';
+---
+
+<Base title="Experience & Education" description="Professional experience, education and training in medical informatics, data science and health informatics.">
+  <header class="page-header">
+    <p class="eyebrow">Experience</p>
+    <h1>Experience & education</h1>
+    <p class="lead">A decade of teaching, research and data science across Ethiopia and Germany.</p>
+  </header>
+
+  <div class="cols">
+    <section>
+      <h2>Professional experience</h2>
+      <ol class="timeline">
+        {
+          experience.map((e) => (
+            <li>
+              <span class="period">{e.period}</span>
+              <h3>{e.role}</h3>
+              <div class="muted small">
+                {e.org}, {e.place}
+              </div>
+              <ul>
+                {e.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ol class="timeline">
+        {
+          education.map((e) => (
+            <li>
+              <span class="period">{e.period}</span>
+              <h3>{e.degree}</h3>
+              <div class="muted small">{e.org}</div>
+              {e.note && <div class="small muted">{e.note}</div>}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+
+  <section>
+    <h2>Certificates and training</h2>
+    <div class="grid grid-2">
+      {
+        training.map((t) => (
+          <div class="card">
+            <span class="period muted small">{t.period}</span>
+            <h3>{t.name}</h3>
+            <p class="muted small">{t.org}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+  }
+  .cols section + section {
+    margin-top: 0;
+  }
+  .card p {
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+    .cols section + section {
+      margin-top: 56px;
+    }
+  }
+</style>

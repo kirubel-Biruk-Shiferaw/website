@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, skills, languages, service } from '../data/profile';
+---
+
+<Base title="About" description={`About ${person.name}: background, research interests, skills and languages.`}>
+  <header class="page-header">
+    <p class="eyebrow">About</p>
+    <h1>Bridging public health and computer science</h1>
+  </header>
+
+  <div class="about">
+    <div>
+      {person.summary.map((p) => <p>{p}</p>)}
+      <p><a class="btn btn-ghost" href={person.cv} download>Download full CV (PDF)</a></p>
+    </div>
+    <aside class="card">
+      <h3>Research interests</h3>
+      <ul class="tags">
+        {person.interests.map((i) => <li class="tag">{i}</li>)}
+      </ul>
+      <h3 class="mt">Languages</h3>
+      <ul class="list-plain small">
+        {
+          languages.map((l) => (
+            <li>
+              <strong>{l.name}</strong> <span class="muted">· {l.level}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+
+  <section>
+    <h2>Skills</h2>
+    <div class="grid grid-2">
+      {
+        skills.map((s) => (
+          <div class="card">
+            <h3>{s.group}</h3>
+            <ul class="tags">
+              {s.items.map((i) => (
+                <li class="tag">{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2>Service and community</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Peer review</h3>
+        <p class="muted">{service.review}</p>
+      </div>
+      <div class="card">
+        <h3>Memberships</h3>
+        <ul>{service.memberships.map((m) => <li>{m}</li>)}</ul>
+      </div>
+      <div class="card">
+        <h3>Volunteering</h3>
+        <ul>{service.volunteer.map((m) => <li>{m}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .mt {
+    margin-top: 24px;
+  }
+  ul:not(.tags):not(.list-plain) {
+    padding-left: 18px;
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

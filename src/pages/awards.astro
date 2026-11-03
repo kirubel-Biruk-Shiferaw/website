@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { awards, talks } from '../data/profile';
+---
+
+<Base title="Awards & Talks" description="Honours, grants and conference presentations.">
+  <header class="page-header">
+    <p class="eyebrow">Recognition</p>
+    <h1>Awards, grants & talks</h1>
+  </header>
+
+  <section>
+    <h2>Honours and grants</h2>
+    <ul class="list-plain rows">
+      {
+        awards.map((a) => (
+          <li>
+            <span class="year">{a.year}</span>
+            <div>
+              <strong>{a.name}</strong>
+              <div class="muted small">{a.detail}</div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Conference presentations</h2>
+    <ul class="list-plain rows">
+      {
+        talks.map((t) => (
+          <li>
+            <span class="year">{t.year}</span>
+            <div>
+              <strong>{t.event}</strong>
+              <div class="muted small">
+                {t.type} · {t.place}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .rows li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+  }
+  .year {
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

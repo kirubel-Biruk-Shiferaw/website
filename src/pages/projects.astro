@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, links } from '../data/profile';
+---
+
+<Base title="Projects" description="Selected projects in NLP, LLMs, FAIR data and machine learning for health.">
+  <header class="page-header">
+    <p class="eyebrow">Projects</p>
+    <h1>Selected projects</h1>
+    <p class="lead">Applied work in NLP, large language models, FAIR research data and machine learning for health.</p>
+  </header>
+
+  <div class="grid grid-2">
+    {
+      projects.map((p) => (
+        <article class="card">
+          <span class="muted small">{p.period}</span>
+          <h3>{p.name}</h3>
+          <p class="muted">{p.description}</p>
+          <ul class="tags">
+            {p.tags.map((t) => (
+              <li class="tag">{t}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="more">
+    Code and experiments: <a href={links.github} target="_blank" rel="noopener">github.com/kirubel-Biruk-Shiferaw</a>
+  </p>
+</Base>
+
+<style>
+  article p {
+    margin: 0;
+  }
+  .more {
+    margin-top: 40px;
+  }
+</style>
